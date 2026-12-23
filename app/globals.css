@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #F4F8E9;
   --surface: #FAFDF4;
@@ -14,6 +16,17 @@
   --accent: #A7B89A;
   --foreground: #1E251A;
   --muted: #526149;
+}
+
+.dark {
+  --background: #11160F;
+  --surface: #192117;
+  --surface-light: #222B1E;
+  --primary: #EFF4EA;
+  --secondary: #B9C6B1;
+  --accent: #A7B89A;
+  --foreground: #EFF4EA;
+  --muted: #97A68E;
 }
 
 @theme inline {
@@ -45,6 +58,7 @@
     color: var(--foreground);
     background: var(--background);
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   ::selection {
@@ -70,12 +84,12 @@
   color: transparent;
 }
 
-.gradient-text-sage {
+.dark .gradient-text {
   background: linear-gradient(
     90deg,
-    #1E251A,
-    #3E4B35,
-    #556649
+    #EFF4EA,
+    #C7D5BE,
+    #A7B89A
   );
   background-clip: text;
   -webkit-background-clip: text;
@@ -99,6 +113,21 @@
     #F4F8E9;
 }
 
+.dark .background-glow {
+  background:
+    radial-gradient(
+      ellipse at 80% 12%,
+      rgba(167, 184, 154, 0.14),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 10% 50%,
+      rgba(167, 184, 154, 0.08),
+      transparent 40%
+    ),
+    #11160F;
+}
+
 .background-glow::before {
   content: "";
   position: absolute;
@@ -111,6 +140,10 @@
 
   background-size: 100% 100%;
   animation: waveDrift 22s ease-in-out infinite alternate;
+}
+
+.dark .background-glow::before {
+  opacity: 0.22;
 }
 
 @keyframes waveDrift {
@@ -195,13 +228,25 @@ a:hover {
   background: #F4F8E9;
 }
 
+.dark ::-webkit-scrollbar-track {
+  background: #11160F;
+}
+
 ::-webkit-scrollbar-thumb {
   background: #A7B89A;
   border-radius: 10px;
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: #42523A;
+}
+
 ::-webkit-scrollbar-thumb:hover {
   background: #819474;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #A7B89A;
 }
 
 .no-scrollbar {

@@ -23,6 +23,8 @@ import {
 
 import { FaGithub } from "react-icons/fa";
 
+import ThemeToggle from "@/app/components/ThemeToggle";
+
 interface Project {
   _id: string;
   title: string;
@@ -61,7 +63,7 @@ const emptyForm: ProjectForm = {
 };
 
 const inputClass =
-  "w-full rounded-xl border border-[#A7B89A]/60 bg-[#F4F8E9] px-4 py-3 text-sm text-[#1E251A] placeholder-[#67755E] outline-none transition-all focus:border-[#7B8E6E] focus:bg-[#FAFDF4] focus:ring-2 focus:ring-[#A7B89A]/45";
+  "w-full rounded-xl border border-[#A7B89A]/60 bg-[#F4F8E9] px-4 py-3 text-sm text-[#1E251A] placeholder-[#67755E] outline-none transition-all focus:border-[#7B8E6E] focus:bg-[#FAFDF4] focus:ring-2 focus:ring-[#A7B89A]/45 dark:border-[#A7B89A]/30 dark:bg-[#11160F] dark:text-[#EFF4EA] dark:placeholder-[#7F8E76] dark:focus:border-[#A7B89A] dark:focus:bg-[#161D14] dark:focus:ring-[#A7B89A]/25";
 
 export default function AdminProjectsPage() {
   const router = useRouter();
@@ -433,25 +435,29 @@ export default function AdminProjectsPage() {
   };
 
   return (
-    <main className="background-glow min-h-screen bg-[#F4F8E9] text-[#1E251A]">
+    <main className="background-glow min-h-screen bg-[#F4F8E9] text-[#1E251A] dark:bg-[#11160F] dark:text-[#EFF4EA]">
       {/* Top Admin Navbar */}
-      <header className="border-b border-[#A7B89A]/45 bg-[#F4F8E9]/90 backdrop-blur-xl">
+      <header className="border-b border-[#A7B89A]/45 bg-[#F4F8E9]/90 backdrop-blur-xl dark:border-[#A7B89A]/20 dark:bg-[#11160F]/88">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#45523D] transition hover:text-[#1E251A]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#45523D] transition hover:text-[#1E251A] dark:text-[#B9C6B1] dark:hover:text-[#A7B89A]"
           >
             <ArrowLeft size={16} />
             Back to Dashboard
           </Link>
 
-          <div className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-[#A7B89A] text-[#1E251A]">
-              <ShieldCheck size={18} />
-            </span>
-            <span className="font-bold text-[#1E251A]">
-              My Portfolio <span className="text-[#5C704F]">Admin</span>
-            </span>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-[#A7B89A] text-[#1E251A] dark:text-[#11160F]">
+                <ShieldCheck size={18} />
+              </span>
+              <span className="font-bold text-[#1E251A] dark:text-[#EFF4EA]">
+                My Portfolio <span className="text-[#5C704F] dark:text-[#A7B89A]">Admin</span>
+              </span>
+            </div>
           </div>
         </div>
       </header>
@@ -460,15 +466,15 @@ export default function AdminProjectsPage() {
         {/* Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="mb-3 inline-flex items-center rounded-full bg-[#A7B89A]/45 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1E251A]">
+            <p className="mb-3 inline-flex items-center rounded-full bg-[#A7B89A]/45 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1E251A] dark:border dark:border-[#A7B89A]/35 dark:bg-[#A7B89A]/15 dark:text-[#A7B89A]">
               Portfolio Management
             </p>
 
-            <h1 className="text-3xl font-bold text-[#1E251A] sm:text-4xl">
+            <h1 className="text-3xl font-bold text-[#1E251A] dark:text-[#EFF4EA] sm:text-4xl">
               Project Management
             </h1>
 
-            <p className="mt-2 text-sm text-[#45523D] sm:text-base">
+            <p className="mt-2 text-sm text-[#45523D] dark:text-[#B9C6B1] sm:text-base">
               Create, edit, publish, and manage your portfolio projects.
             </p>
           </div>
@@ -487,7 +493,7 @@ export default function AdminProjectsPage() {
                 setSuccess("");
               }
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#A7B89A] px-5 py-3 text-sm font-bold text-[#1E251A] shadow-[0_10px_24px_rgba(82,97,73,0.16)] transition hover:bg-[#93A685]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#A7B89A] px-5 py-3 text-sm font-bold text-[#1E251A] shadow-[0_10px_24px_rgba(82,97,73,0.16)] transition hover:bg-[#93A685] dark:text-[#11160F] dark:hover:bg-[#B8C7AC]"
           >
             {showForm ? <X size={18} /> : <Plus size={18} />}
             {showForm ? "Close Form" : "Add Project"}
@@ -496,28 +502,28 @@ export default function AdminProjectsPage() {
 
         {/* Notifications */}
         {error && (
-          <div className="mb-6 rounded-xl border border-red-600/30 bg-red-50 p-4 text-sm font-medium text-red-800">
+          <div className="mb-6 rounded-xl border border-red-600/30 bg-red-50 p-4 text-sm font-medium text-red-800 dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-300">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="mb-6 rounded-xl border border-[#A7B89A] bg-[#A7B89A]/30 p-4 text-sm font-semibold text-[#1E251A]">
+          <div className="mb-6 rounded-xl border border-[#A7B89A] bg-[#A7B89A]/30 p-4 text-sm font-semibold text-[#1E251A] dark:border-[#A7B89A]/40 dark:bg-[#A7B89A]/20 dark:text-[#EFF4EA]">
             {success}
           </div>
         )}
 
         {/* Project Form */}
         {showForm && (
-          <section className="mb-10 rounded-3xl border border-[#A7B89A]/60 bg-[#FAFDF4] p-6 shadow-[0_16px_40px_rgba(82,97,73,0.12)] sm:p-8">
-            <h2 className="mb-6 text-xl font-bold text-[#1E251A]">
+          <section className="mb-10 rounded-3xl border border-[#A7B89A]/60 bg-[#FAFDF4] p-6 shadow-[0_16px_40px_rgba(82,97,73,0.12)] dark:border-[#A7B89A]/30 dark:bg-[#192117] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] sm:p-8">
+            <h2 className="mb-6 text-xl font-bold text-[#1E251A] dark:text-[#EFF4EA]">
               {editingId ? "Edit Project" : "Create New Project"}
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Project Title */}
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]">
                   Project Title *
                 </label>
 
@@ -535,7 +541,7 @@ export default function AdminProjectsPage() {
 
               {/* Description */}
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]">
                   Description *
                 </label>
 
@@ -554,7 +560,7 @@ export default function AdminProjectsPage() {
 
               {/* Technologies */}
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]">
                   Technologies *
                 </label>
 
@@ -568,14 +574,14 @@ export default function AdminProjectsPage() {
                   className={inputClass}
                 />
 
-                <p className="mt-2 text-xs text-[#526149]">
+                <p className="mt-2 text-xs text-[#526149] dark:text-[#97A68E]">
                   Separate technologies using commas.
                 </p>
               </div>
 
               {/* Project Image Upload */}
               <div>
-                <label className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#45523D]">
+                <label className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]">
                   <ImageIcon size={16} />
                   Project Screenshot
                 </label>
@@ -587,21 +593,21 @@ export default function AdminProjectsPage() {
                     accept="image/jpeg,image/png,image/webp"
                     onChange={handleImageUpload}
                     disabled={uploadingImage}
-                    className="block w-full rounded-xl border border-[#A7B89A]/60 bg-[#F4F8E9] p-3 text-sm text-[#45523D] file:mr-4 file:rounded-lg file:border-0 file:bg-[#A7B89A] file:px-4 file:py-2 file:font-bold file:text-[#1E251A] hover:file:bg-[#93A685]"
+                    className="block w-full rounded-xl border border-[#A7B89A]/60 bg-[#F4F8E9] p-3 text-sm text-[#45523D] file:mr-4 file:rounded-lg file:border-0 file:bg-[#A7B89A] file:px-4 file:py-2 file:font-bold file:text-[#1E251A] hover:file:bg-[#93A685] dark:border-[#A7B89A]/30 dark:bg-[#11160F] dark:text-[#B9C6B1] dark:file:text-[#11160F] dark:hover:file:bg-[#B8C7AC]"
                   />
 
-                  <p className="text-xs text-[#526149]">
+                  <p className="text-xs text-[#526149] dark:text-[#97A68E]">
                     Supported formats: JPG, PNG, WebP. Maximum size: 5 MB.
                   </p>
 
                   {uploadingImage && (
-                    <div className="rounded-xl border border-[#A7B89A] bg-[#A7B89A]/25 p-4">
-                      <div className="mb-2 flex items-center justify-between text-sm font-medium text-[#1E251A]">
+                    <div className="rounded-xl border border-[#A7B89A] bg-[#A7B89A]/25 p-4 dark:border-[#A7B89A]/40 dark:bg-[#A7B89A]/15">
+                      <div className="mb-2 flex items-center justify-between text-sm font-medium text-[#1E251A] dark:text-[#EFF4EA]">
                         <span>Uploading image to Cloudinary...</span>
-                        <span className="text-[#45523D]">Please wait</span>
+                        <span className="text-[#45523D] dark:text-[#B9C6B1]">Please wait</span>
                       </div>
 
-                      <div className="h-2 overflow-hidden rounded-full bg-[#DCE5D4]">
+                      <div className="h-2 overflow-hidden rounded-full bg-[#DCE5D4] dark:bg-[#11160F]">
                         <div className="h-full w-2/3 animate-pulse rounded-full bg-[#A7B89A]" />
                       </div>
                     </div>
@@ -609,28 +615,28 @@ export default function AdminProjectsPage() {
 
                   {imagePreview ? (
                     <div className="max-w-md space-y-3">
-                      <p className="text-sm font-semibold text-[#1E251A]">
+                      <p className="text-sm font-semibold text-[#1E251A] dark:text-[#EFF4EA]">
                         Image Preview
                       </p>
 
                       <img
                         src={imagePreview}
                         alt="Project preview"
-                        className="h-52 w-full rounded-xl border border-[#A7B89A]/60 bg-[#E8EFE0] object-cover"
+                        className="h-52 w-full rounded-xl border border-[#A7B89A]/60 bg-[#E8EFE0] object-cover dark:border-[#A7B89A]/30 dark:bg-[#11160F]"
                       />
 
                       <button
                         type="button"
                         onClick={handleRemoveImage}
                         disabled={uploadingImage}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-red-700 transition hover:text-red-900 disabled:opacity-50"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-red-700 transition hover:text-red-900 disabled:opacity-50 dark:text-red-400 dark:hover:text-red-300"
                       >
                         <Trash2 size={15} />
                         Remove Image
                       </button>
                     </div>
                   ) : (
-                    <div className="flex h-40 max-w-md flex-col items-center justify-center rounded-xl border border-dashed border-[#A7B89A] bg-[#F4F8E9] text-[#526149]">
+                    <div className="flex h-40 max-w-md flex-col items-center justify-center rounded-xl border border-dashed border-[#A7B89A] bg-[#F4F8E9] text-[#526149] dark:border-[#A7B89A]/35 dark:bg-[#11160F] dark:text-[#97A68E]">
                       <ImageIcon size={32} />
                       <p className="mt-2 text-sm font-medium">
                         No project image selected
@@ -643,7 +649,7 @@ export default function AdminProjectsPage() {
               {/* GitHub and Live URL */}
               <div className="grid gap-5 md:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]">
+                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]">
                     GitHub Repository URL
                   </label>
 
@@ -659,7 +665,7 @@ export default function AdminProjectsPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]">
+                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]">
                     Live Demo URL
                   </label>
 
@@ -677,7 +683,7 @@ export default function AdminProjectsPage() {
 
               {/* Display Order */}
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]">
                   Display Order
                 </label>
 
@@ -698,7 +704,7 @@ export default function AdminProjectsPage() {
 
               {/* Project Options */}
               <div className="flex flex-wrap gap-6">
-                <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#1E251A]">
+                <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#1E251A] dark:text-[#EFF4EA]">
                   <input
                     type="checkbox"
                     checked={form.featured}
@@ -708,12 +714,12 @@ export default function AdminProjectsPage() {
                         featured: e.target.checked,
                       })
                     }
-                    className="h-4 w-4 accent-[#5C704F]"
+                    className="h-4 w-4 accent-[#5C704F] dark:accent-[#A7B89A]"
                   />
                   Featured Project
                 </label>
 
-                <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#1E251A]">
+                <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#1E251A] dark:text-[#EFF4EA]">
                   <input
                     type="checkbox"
                     checked={form.isPublished}
@@ -723,7 +729,7 @@ export default function AdminProjectsPage() {
                         isPublished: e.target.checked,
                       })
                     }
-                    className="h-4 w-4 accent-[#5C704F]"
+                    className="h-4 w-4 accent-[#5C704F] dark:accent-[#A7B89A]"
                   />
                   Published
                 </label>
@@ -734,7 +740,7 @@ export default function AdminProjectsPage() {
                 <button
                   type="submit"
                   disabled={saving || uploadingImage}
-                  className="rounded-xl bg-[#A7B89A] px-6 py-3 text-sm font-bold text-[#1E251A] transition hover:bg-[#93A685] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xl bg-[#A7B89A] px-6 py-3 text-sm font-bold text-[#1E251A] transition hover:bg-[#93A685] disabled:cursor-not-allowed disabled:opacity-50 dark:text-[#11160F] dark:hover:bg-[#B8C7AC]"
                 >
                   {saving
                     ? "Saving..."
@@ -749,7 +755,7 @@ export default function AdminProjectsPage() {
                   type="button"
                   onClick={resetForm}
                   disabled={saving || uploadingImage}
-                  className="rounded-xl border border-[#A7B89A] bg-[#F4F8E9] px-6 py-3 text-sm font-semibold text-[#1E251A] transition hover:bg-[#A7B89A]/25 disabled:opacity-50"
+                  className="rounded-xl border border-[#A7B89A] bg-[#F4F8E9] px-6 py-3 text-sm font-semibold text-[#1E251A] transition hover:bg-[#A7B89A]/25 disabled:opacity-50 dark:border-[#A7B89A]/35 dark:bg-[#11160F] dark:text-[#EFF4EA] dark:hover:bg-[#A7B89A]/20"
                 >
                   Cancel
                 </button>
@@ -760,36 +766,36 @@ export default function AdminProjectsPage() {
 
         {/* Statistics */}
         <div className="mb-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-5 shadow-[0_8px_24px_rgba(82,97,73,0.06)]">
-            <div className="mb-3 inline-flex rounded-xl bg-[#A7B89A] p-2.5 text-[#1E251A]">
+          <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-5 shadow-[0_8px_24px_rgba(82,97,73,0.06)] dark:border-[#A7B89A]/25 dark:bg-[#192117]">
+            <div className="mb-3 inline-flex rounded-xl bg-[#A7B89A] p-2.5 text-[#1E251A] dark:text-[#11160F]">
               <FolderKanban size={20} />
             </div>
-            <p className="text-sm font-medium text-[#45523D]">Total Projects</p>
-            <p className="mt-1 text-3xl font-bold text-[#1E251A]">
+            <p className="text-sm font-medium text-[#45523D] dark:text-[#B9C6B1]">Total Projects</p>
+            <p className="mt-1 text-3xl font-bold text-[#1E251A] dark:text-[#EFF4EA]">
               {projects.length}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-5 shadow-[0_8px_24px_rgba(82,97,73,0.06)]">
-            <div className="mb-3 inline-flex rounded-xl bg-[#A7B89A] p-2.5 text-[#1E251A]">
+          <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-5 shadow-[0_8px_24px_rgba(82,97,73,0.06)] dark:border-[#A7B89A]/25 dark:bg-[#192117]">
+            <div className="mb-3 inline-flex rounded-xl bg-[#A7B89A] p-2.5 text-[#1E251A] dark:text-[#11160F]">
               <Globe size={20} />
             </div>
-            <p className="text-sm font-medium text-[#45523D]">
+            <p className="text-sm font-medium text-[#45523D] dark:text-[#B9C6B1]">
               Published Projects
             </p>
-            <p className="mt-1 text-3xl font-bold text-[#1E251A]">
+            <p className="mt-1 text-3xl font-bold text-[#1E251A] dark:text-[#EFF4EA]">
               {projects.filter((project) => project.isPublished).length}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-5 shadow-[0_8px_24px_rgba(82,97,73,0.06)]">
-            <div className="mb-3 inline-flex rounded-xl bg-[#A7B89A] p-2.5 text-[#1E251A]">
+          <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-5 shadow-[0_8px_24px_rgba(82,97,73,0.06)] dark:border-[#A7B89A]/25 dark:bg-[#192117]">
+            <div className="mb-3 inline-flex rounded-xl bg-[#A7B89A] p-2.5 text-[#1E251A] dark:text-[#11160F]">
               <Star size={20} />
             </div>
-            <p className="text-sm font-medium text-[#45523D]">
+            <p className="text-sm font-medium text-[#45523D] dark:text-[#B9C6B1]">
               Featured Projects
             </p>
-            <p className="mt-1 text-3xl font-bold text-[#1E251A]">
+            <p className="mt-1 text-3xl font-bold text-[#1E251A] dark:text-[#EFF4EA]">
               {projects.filter((project) => project.featured).length}
             </p>
           </div>
@@ -798,13 +804,13 @@ export default function AdminProjectsPage() {
         {/* Project List */}
         <section>
           <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-xl font-bold text-[#1E251A]">All Projects</h2>
+            <h2 className="text-xl font-bold text-[#1E251A] dark:text-[#EFF4EA]">All Projects</h2>
 
             <button
               type="button"
               onClick={fetchProjects}
               disabled={loading || refreshing}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#A7B89A] bg-[#FAFDF4] px-4 py-2 text-sm font-semibold text-[#1E251A] transition hover:bg-[#A7B89A]/30 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#A7B89A] bg-[#FAFDF4] px-4 py-2 text-sm font-semibold text-[#1E251A] transition hover:bg-[#A7B89A]/30 disabled:opacity-50 dark:border-[#A7B89A]/35 dark:bg-[#192117] dark:text-[#EFF4EA] dark:hover:bg-[#A7B89A]/20"
             >
               <RefreshCw
                 size={15}
@@ -815,21 +821,21 @@ export default function AdminProjectsPage() {
           </div>
 
           {loading ? (
-            <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-12 text-center text-sm font-medium text-[#45523D]">
+            <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-12 text-center text-sm font-medium text-[#45523D] dark:border-[#A7B89A]/25 dark:bg-[#192117] dark:text-[#B9C6B1]">
               Loading projects...
             </div>
           ) : projects.length === 0 ? (
-            <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-12 text-center">
+            <div className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-12 text-center dark:border-[#A7B89A]/25 dark:bg-[#192117]">
               <FolderKanban
                 size={40}
-                className="mx-auto mb-4 text-[#526149]"
+                className="mx-auto mb-4 text-[#526149] dark:text-[#A7B89A]"
               />
 
-              <h3 className="mb-2 text-lg font-bold text-[#1E251A]">
+              <h3 className="mb-2 text-lg font-bold text-[#1E251A] dark:text-[#EFF4EA]">
                 No projects found
               </h3>
 
-              <p className="text-sm text-[#45523D]">
+              <p className="text-sm text-[#45523D] dark:text-[#B9C6B1]">
                 Add your first project to get started.
               </p>
             </div>
@@ -838,7 +844,7 @@ export default function AdminProjectsPage() {
               {projects.map((project) => (
                 <article
                   key={project._id}
-                  className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-5 shadow-[0_8px_24px_rgba(82,97,73,0.06)] transition hover:border-[#8FA281] sm:p-6"
+                  className="rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] p-5 shadow-[0_8px_24px_rgba(82,97,73,0.06)] transition hover:border-[#8FA281] dark:border-[#A7B89A]/25 dark:bg-[#192117] dark:hover:border-[#A7B89A]/60 sm:p-6"
                 >
                   <div className="flex flex-col justify-between gap-5 md:flex-row">
                     {/* Project Image */}
@@ -847,19 +853,19 @@ export default function AdminProjectsPage() {
                         <img
                           src={project.image}
                           alt={project.title}
-                          className="h-40 w-full rounded-xl border border-[#A7B89A]/45 bg-[#E8EFE0] object-cover"
+                          className="h-40 w-full rounded-xl border border-[#A7B89A]/45 bg-[#E8EFE0] object-cover dark:border-[#A7B89A]/25 dark:bg-[#11160F]"
                         />
                       </div>
                     )}
 
                     <div className="min-w-0 flex-1">
                       <div className="mb-3 flex flex-wrap items-center gap-2">
-                        <h3 className="text-lg font-bold text-[#1E251A]">
+                        <h3 className="text-lg font-bold text-[#1E251A] dark:text-[#EFF4EA]">
                           {project.title}
                         </h3>
 
                         {project.featured && (
-                          <span className="rounded-full border border-amber-400/50 bg-amber-100 px-3 py-0.5 text-xs font-semibold text-amber-900">
+                          <span className="rounded-full border border-amber-400/50 bg-amber-100 px-3 py-0.5 text-xs font-semibold text-amber-900 dark:border-amber-500/35 dark:bg-amber-950/50 dark:text-amber-300">
                             Featured
                           </span>
                         )}
@@ -867,8 +873,8 @@ export default function AdminProjectsPage() {
                         <span
                           className={`rounded-full px-3 py-0.5 text-xs font-semibold ${
                             project.isPublished
-                              ? "border border-[#A7B89A] bg-[#A7B89A]/35 text-[#1E251A]"
-                              : "border border-[#A7B89A]/40 bg-[#E8EFE0] text-[#526149]"
+                              ? "border border-[#A7B89A] bg-[#A7B89A]/35 text-[#1E251A] dark:border-[#A7B89A]/40 dark:bg-[#A7B89A]/20 dark:text-[#A7B89A]"
+                              : "border border-[#A7B89A]/40 bg-[#E8EFE0] text-[#526149] dark:border-[#A7B89A]/20 dark:bg-[#11160F] dark:text-[#97A68E]"
                           }`}
                         >
                           {project.isPublished
@@ -877,7 +883,7 @@ export default function AdminProjectsPage() {
                         </span>
                       </div>
 
-                      <p className="mb-4 text-sm leading-6 text-[#45523D]">
+                      <p className="mb-4 text-sm leading-6 text-[#45523D] dark:text-[#B9C6B1]">
                         {project.description}
                       </p>
 
@@ -886,7 +892,7 @@ export default function AdminProjectsPage() {
                           (technology, index) => (
                             <span
                               key={`${technology}-${index}`}
-                              className="rounded-lg border border-[#A7B89A]/60 bg-[#A7B89A]/25 px-3 py-1 text-xs font-semibold text-[#1E251A]"
+                              className="rounded-lg border border-[#A7B89A]/60 bg-[#A7B89A]/25 px-3 py-1 text-xs font-semibold text-[#1E251A] dark:border-[#A7B89A]/30 dark:bg-[#11160F] dark:text-[#DCE6D4]"
                             >
                               {technology}
                             </span>
@@ -894,13 +900,13 @@ export default function AdminProjectsPage() {
                         )}
                       </div>
 
-                      <div className="flex flex-wrap gap-4 text-xs font-semibold text-[#45523D]">
+                      <div className="flex flex-wrap gap-4 text-xs font-semibold text-[#45523D] dark:text-[#B9C6B1]">
                         {project.githubUrl && (
                           <a
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 hover:text-[#1E251A]"
+                            className="inline-flex items-center gap-1 hover:text-[#1E251A] dark:hover:text-[#A7B89A]"
                           >
                             <FaGithub size={14} />
                             GitHub
@@ -912,7 +918,7 @@ export default function AdminProjectsPage() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 hover:text-[#1E251A]"
+                            className="inline-flex items-center gap-1 hover:text-[#1E251A] dark:hover:text-[#A7B89A]"
                           >
                             <Globe size={14} />
                             Live Demo
@@ -926,7 +932,7 @@ export default function AdminProjectsPage() {
                       <button
                         type="button"
                         onClick={() => handleEdit(project)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-[#A7B89A] bg-[#F4F8E9] px-4 py-2 text-sm font-semibold text-[#1E251A] transition hover:bg-[#A7B89A]/35"
+                        className="inline-flex items-center gap-2 rounded-xl border border-[#A7B89A] bg-[#F4F8E9] px-4 py-2 text-sm font-semibold text-[#1E251A] transition hover:bg-[#A7B89A]/35 dark:border-[#A7B89A]/35 dark:bg-[#11160F] dark:text-[#EFF4EA] dark:hover:bg-[#A7B89A]/20"
                       >
                         <Pencil size={15} />
                         Edit
@@ -935,7 +941,7 @@ export default function AdminProjectsPage() {
                       <button
                         type="button"
                         onClick={() => handleTogglePublish(project)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-[#A7B89A] bg-[#F4F8E9] px-4 py-2 text-sm font-semibold text-[#1E251A] transition hover:bg-[#A7B89A]/35"
+                        className="inline-flex items-center gap-2 rounded-xl border border-[#A7B89A] bg-[#F4F8E9] px-4 py-2 text-sm font-semibold text-[#1E251A] transition hover:bg-[#A7B89A]/35 dark:border-[#A7B89A]/35 dark:bg-[#11160F] dark:text-[#EFF4EA] dark:hover:bg-[#A7B89A]/20"
                       >
                         {project.isPublished ? (
                           <EyeOff size={15} />
@@ -951,7 +957,7 @@ export default function AdminProjectsPage() {
                       <button
                         type="button"
                         onClick={() => handleDelete(project._id)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-red-600/25 bg-red-50 px-4 py-2 text-sm font-semibold text-red-800 transition hover:bg-red-100"
+                        className="inline-flex items-center gap-2 rounded-xl border border-red-600/25 bg-red-50 px-4 py-2 text-sm font-semibold text-red-800 transition hover:bg-red-100 dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-300 dark:hover:bg-red-900/50"
                       >
                         <Trash2 size={15} />
                         Delete

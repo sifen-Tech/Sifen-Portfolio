@@ -74,7 +74,7 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[#A7B89A]/60 bg-[#F4F8E9] px-4 py-3 text-sm text-[#1E251A] placeholder-[#67755E] outline-none transition-all focus:border-[#7B8E6E] focus:bg-[#FAFDF4] focus:ring-2 focus:ring-[#A7B89A]/45";
+    "w-full rounded-xl border border-[#A7B89A]/60 bg-[#F4F8E9] px-4 py-3 text-sm text-[#1E251A] placeholder-[#67755E] outline-none transition-all focus:border-[#7B8E6E] focus:bg-[#FAFDF4] focus:ring-2 focus:ring-[#A7B89A]/45 dark:border-[#A7B89A]/30 dark:bg-[#11160F] dark:text-[#EFF4EA] dark:placeholder-[#7F8E76] dark:focus:border-[#A7B89A] dark:focus:bg-[#161D14] dark:focus:ring-[#A7B89A]/25";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -82,7 +82,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="name"
-            className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]"
+            className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]"
           >
             Your Name
           </label>
@@ -102,7 +102,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]"
+            className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]"
           >
             Email Address
           </label>
@@ -123,7 +123,7 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="subject"
-          className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]"
+          className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]"
         >
           Subject
         </label>
@@ -143,7 +143,7 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="message"
-          className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D]"
+          className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]"
         >
           Message
         </label>
@@ -166,14 +166,14 @@ export default function ContactForm() {
           aria-live="polite"
           className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium ${
             feedback.success
-              ? "border-[#A7B89A] bg-[#A7B89A]/30 text-[#1E251A]"
-              : "border-red-600/30 bg-red-50 text-red-800"
+              ? "border-[#A7B89A] bg-[#A7B89A]/30 text-[#1E251A] dark:border-[#A7B89A]/40 dark:bg-[#A7B89A]/20 dark:text-[#EFF4EA]"
+              : "border-red-600/30 bg-red-50 text-red-800 dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-300"
           }`}
         >
           {feedback.success ? (
-            <CheckCircle2 size={17} className="shrink-0 text-[#1E251A]" />
+            <CheckCircle2 size={17} className="shrink-0 text-[#1E251A] dark:text-[#A7B89A]" />
           ) : (
-            <AlertCircle size={17} className="shrink-0 text-red-700" />
+            <AlertCircle size={17} className="shrink-0 text-red-700 dark:text-red-400" />
           )}
           <span>{feedback.message}</span>
         </div>
@@ -182,7 +182,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#A7B89A] px-6 py-3.5 text-sm font-bold text-[#1E251A] shadow-[0_10px_24px_rgba(82,97,73,0.16)] transition-all hover:-translate-y-0.5 hover:bg-[#93A685] disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#A7B89A] px-6 py-3.5 text-sm font-bold text-[#1E251A] shadow-[0_10px_24px_rgba(82,97,73,0.16)] transition-all hover:-translate-y-0.5 hover:bg-[#93A685] disabled:cursor-not-allowed disabled:opacity-50 dark:text-[#11160F] dark:hover:bg-[#B8C7AC]"
       >
         {loading ? "Sending..." : "Send Message"}
         {!loading && <Send size={17} />}
