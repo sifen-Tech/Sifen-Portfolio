@@ -1,69 +1,616 @@
-import Image from "next/image";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Braces,
+  Code2,
+  Database,
+  Mail,
+  MapPin,
+  PanelsTopLeft,
+  Phone,
+  ShieldAlert,
+  ShieldCheck,
+  Trophy,
+  Wrench,
+} from "lucide-react";
+
+import type { IconType } from "react-icons";
+import {
+  FaGithub,
+  FaLinkedin,
+  FaTelegramPlane,
+  FaWhatsapp,
+} from "react-icons/fa";
+import {
+  SiBurpsuite,
+  SiCplusplus,
+  SiCss,
+  SiGit,
+  SiGithub,
+  SiHackthebox,
+  SiHtml5,
+  SiJavascript,
+  SiMongodb,
+  SiMongoose,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiRender,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+} from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
+
+import ContactForm from "./components/ContactForm";
+import PublicProjects from "./components/PublicProjects";
+import HeroProfile from "./components/HeroProfile";
+
+interface SkillItem {
+  name: string;
+  icon: IconType;
+  color: string;
+}
+
+interface SkillCategory {
+  category: string;
+  icon: typeof Braces;
+  items: SkillItem[];
+}
+
+const navigation = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Projects", href: "#projects" },
+  { name: "Skills", href: "#skills" },
+  { name: "Contact", href: "#contact" },
+];
+
+const aboutCards = [
+  {
+    title: "Full-Stack Development",
+    description:
+      "Building modern, responsive, and secure web applications.",
+    icon: Code2,
+  },
+  {
+    title: "Cybersecurity",
+    description:
+      "Exploring security, penetration testing, and vulnerability analysis.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Continuous Learning",
+    description:
+      "Always learning, growing, collaborating, and improving my skills.",
+    icon: BookOpen,
+  },
+];
+
+const skillCategories: SkillCategory[] = [
+  {
+    category: "Programming Languages",
+    icon: Braces,
+    items: [
+      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+      { name: "TypeScript", icon: SiTypescript, color: "#61A5FA" },
+      { name: "Python", icon: SiPython, color: "#FFD43B" },
+      { name: "C++", icon: SiCplusplus, color: "#659AD2" },
+    ],
+  },
+  {
+    category: "Frontend Development",
+    icon: PanelsTopLeft,
+    items: [
+      { name: "React", icon: SiReact, color: "#61DAFB" },
+      { name: "Next.js", icon: SiNextdotjs, color: "#F4F8E9" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
+      { name: "HTML", icon: SiHtml5, color: "#F16529" },
+      { name: "CSS", icon: SiCss, color: "#3B82F6" },
+    ],
+  },
+  {
+    category: "Backend & Database",
+    icon: Database,
+    items: [
+      { name: "Node.js", icon: SiNodedotjs, color: "#68A063" },
+      { name: "MongoDB", icon: SiMongodb, color: "#4DB33D" },
+      { name: "Mongoose", icon: SiMongoose, color: "#F87171" },
+    ],
+  },
+  {
+    category: "Development Tools & Platforms",
+    icon: Wrench,
+    items: [
+      { name: "Git", icon: SiGit, color: "#F05032" },
+      { name: "GitHub", icon: SiGithub, color: "#F4F8E9" },
+      { name: "VS Code", icon: VscVscode, color: "#38BDF8" },
+      { name: "Postman", icon: SiPostman, color: "#FF6C37" },
+      { name: "Vercel", icon: SiVercel, color: "#F4F8E9" },
+      { name: "Render", icon: SiRender, color: "#A7B89A" },
+    ],
+  },
+  {
+    category: "Cybersecurity & Security Practice",
+    icon: ShieldCheck,
+    items: [
+      { name: "Burp Suite", icon: SiBurpsuite, color: "#FF6633" },
+      { name: "Hack The Box", icon: SiHackthebox, color: "#A7B89A" },
+    ],
+  },
+];
+
+const contactMethods = [
+  {
+    name: "Email",
+    detail: "sifenbeyan@gmail.com",
+    href: "mailto:sifenbeyan@gmail.com",
+    icon: Mail,
+    color: "#EA4335",
+  },
+  {
+    name: "Phone",
+    detail: "+251 922 711 439",
+    href: "tel:+251922711439",
+    icon: Phone,
+    color: "#16A34A",
+  },
+  {
+    name: "Telegram",
+    detail: "@Fenzy31",
+    href: "https://t.me/Fenzy31",
+    icon: FaTelegramPlane,
+    color: "#229ED9",
+  },
+  {
+    name: "WhatsApp",
+    detail: "+251 922 711 439",
+    href: "https://wa.me/251922711439",
+    icon: FaWhatsapp,
+    color: "#25D366",
+  },
+  {
+    name: "LinkedIn",
+    detail: "Connect on LinkedIn",
+    href: "https://linkedin.com/in/sifen-beyan-10511a3b3/",
+    icon: FaLinkedin,
+    color: "#0A66C2",
+  },
+  {
+    name: "GitHub",
+    detail: "github.com/sifen-Tech",
+    href: "https://github.com/sifen-Tech",
+    icon: FaGithub,
+    color: "#181717",
+  },
+];
+
+const cardStyle =
+  "rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] shadow-[0_8px_24px_rgba(82,97,73,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8FA281] hover:shadow-[0_16px_38px_rgba(82,97,73,0.14)]";
+
+const sectionLabel =
+  "mb-3 inline-flex items-center gap-2 rounded-full bg-[#A7B89A]/45 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1E251A]";
+
+const sectionTitle =
+  "text-3xl font-bold tracking-tight text-[#1E251A] sm:text-4xl";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main className="background-glow min-h-screen overflow-hidden bg-[#F4F8E9] text-[#1E251A]">
+      {/* NAVIGATION */}
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[#A7B89A]/45 bg-[#F4F8E9]/90 backdrop-blur-xl">
+        <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-6">
+          <a
+            href="#home"
+            className="flex shrink-0 items-center gap-2.5 text-xl font-bold text-[#1E251A]"
+          >
+            <span className="flex size-9 items-center justify-center rounded-xl bg-[#A7B89A] text-[#1E251A]">
+              <Code2 size={20} />
+            </span>
+            <span>
+              My <span className="text-[#5C704F]">Portfolio</span>
+            </span>
+          </a>
+
+          <div className="hidden items-center gap-8 md:flex">
+            {navigation.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-sm font-semibold text-[#45523D] transition-colors hover:text-[#1E251A]"
+              >
+                {item.name}
+              </a>
+            ))}
+          </div>
+
+          <a
+            href="#contact"
+            className="hidden items-center gap-2 rounded-full bg-[#A7B89A] px-5 py-2.5 text-sm font-bold text-[#1E251A] transition-all hover:bg-[#93A685] sm:inline-flex"
+          >
+            Let&apos;s Talk <ArrowUpRight size={16} />
+          </a>
+
+          <div className="no-scrollbar flex max-w-[55vw] items-center gap-4 overflow-x-auto whitespace-nowrap md:hidden">
+            {navigation.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                className="py-2 text-xs font-bold text-[#1E251A] hover:text-[#5C704F]"
+              >
+                {item.name}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </header>
+
+      {/* HERO */}
+      <div className="relative pt-[76px]">
+        <HeroProfile />
+      </div>
+
+      {/* ABOUT */}
+      <section
+        id="about"
+        className="scroll-mt-24 px-5 py-14 sm:px-6 lg:py-20"
+      >
+        <div className="mx-auto grid max-w-7xl gap-8 rounded-3xl border border-[#8A9C7D]/60 bg-[#A7B89A] p-6 text-[#1E251A] shadow-[0_24px_60px_rgba(82,97,73,0.18)] sm:p-9 lg:grid-cols-12 lg:items-center lg:gap-12">
+          {/* LEFT SIDE — PROFESSIONAL FEATURE CARDS */}
+          <div className="space-y-4 lg:col-span-5">
+            {aboutCards.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.title}
+                  className="group flex items-start gap-4 rounded-2xl border border-[#F4F8E9]/60 bg-[#F4F8E9]/90 p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-[#FAFDF4]"
+                >
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#A7B89A] text-[#1E251A] transition-transform duration-300 group-hover:scale-105">
+                    <Icon size={24} />
+                  </div>
+
+                  <div>
+                    <h3 className="mb-1.5 text-base font-bold text-[#1E251A]">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-sm leading-6 text-[#45523D]">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* RIGHT SIDE — ABOUT ME */}
+          <div className="border-t border-[#1E251A]/15 pt-7 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#F4F8E9]/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1E251A]">
+              GET TO KNOW ME
+            </p>
+
+            <h2 className="mb-6 text-3xl font-bold tracking-tight text-[#1E251A] sm:text-4xl">
+              About <span className="text-[#F4F8E9]">Me</span>
+            </h2>
+
+            <div className="space-y-5 text-sm leading-7 text-[#232B1E] sm:text-base sm:leading-8">
+              <p>
+                I am a{" "}
+                <strong className="rounded bg-[#F4F8E9]/65 px-1.5 py-0.5 font-semibold text-[#1E251A]">
+                  Computer Science and Engineering student
+                </strong>{" "}
+                and{" "}
+                <strong className="rounded bg-[#F4F8E9]/85 px-1.5 py-0.5 font-semibold text-[#1E251A]">
+                  Full-Stack Web Developer
+                </strong>{" "}
+                passionate about building{" "}
+                <strong className="font-bold text-[#1E251A]">
+                  modern, responsive, and secure web applications
+                </strong>
+                .
+              </p>
+
+              <p>
+                I am particularly interested in{" "}
+                <strong className="rounded bg-[#F4F8E9]/85 px-1.5 py-0.5 font-semibold text-[#1E251A]">
+                  Cybersecurity and Penetration Testing
+                </strong>
+                , where I explore{" "}
+                <strong className="font-bold text-[#1E251A]">
+                  vulnerabilities
+                </strong>{" "}
+                and learn how to{" "}
+                <strong className="font-bold text-[#1E251A]">
+                  protect digital systems
+                </strong>
+                .
+              </p>
+
+              <p>
+                I value{" "}
+                <strong className="rounded bg-[#F4F8E9]/65 px-1.5 py-0.5 font-semibold text-[#1E251A]">
+                  teamwork, collaboration, and continuous learning
+                </strong>{" "}
+                while developing practical solutions and growing as a{" "}
+                <strong className="font-bold text-[#1E251A]">
+                  software engineer
+                </strong>
+                .
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section
+        id="projects"
+        className="scroll-mt-24 px-5 py-14 sm:px-6 lg:py-20"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10">
+            <p className={sectionLabel}>MY WORK</p>
+            <h2 className={sectionTitle}>
+              MY{" "}
+              <span className="underline decoration-[#A7B89A] decoration-4 underline-offset-4">
+                PROJECTS
+              </span>
+            </h2>
+          </div>
+
+          <PublicProjects />
+        </div>
+      </section>
+
+      {/* BEYOND DEVELOPMENT */}
+      <section className="px-5 py-14 sm:px-6 lg:py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-9 text-center">
+            <h2 className="text-2xl font-extrabold uppercase tracking-[0.16em] text-[#1E251A] sm:text-3xl">
+              BEYOND DEVELOPMENT
+            </h2>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-2">
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="https://github.com/sifen-Tech/Portswigger-Labs-Progress-tracker-"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${cardStyle} group flex flex-col gap-5 p-6 sm:flex-row sm:items-center`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
+              <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-[#A7B89A] text-[#1E251A]">
+                <ShieldAlert size={32} />
+              </div>
+
+              <div className="flex-1">
+                <h3 className="mb-2 text-lg font-bold text-[#1E251A] transition-colors group-hover:text-[#45523D]">
+                  Cybersecurity &amp; Penetration Testing
+                </h3>
+
+                <p className="mb-4 text-sm leading-6 text-[#45523D]">
+                  Exploring security labs, vulnerability assessment, and
+                  hands-on penetration testing practice.
+                </p>
+
+                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#1E251A]">
+                  <FaGithub size={17} />
+                  View Repository{" "}
+                  <ArrowUpRight size={15} className="text-[#5C704F]" />
+                </span>
+              </div>
+            </a>
+
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="https://github.com/sifen-Tech/ASTUSummerBootcamp-CP"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${cardStyle} group flex flex-col gap-5 p-6 sm:flex-row sm:items-center`}
             >
-              Learning
-            </a>{" "}
-            center.
+              <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-[#A7B89A] text-[#1E251A]">
+                <Trophy size={32} />
+              </div>
+
+              <div className="flex-1">
+                <h3 className="mb-2 text-lg font-bold text-[#1E251A] transition-colors group-hover:text-[#45523D]">
+                  Competitive Programming
+                </h3>
+
+                <p className="mb-4 text-sm leading-6 text-[#45523D]">
+                  Practicing algorithms, data structures, and problem-solving
+                  through programming challenges.
+                </p>
+
+                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#1E251A]">
+                  <FaGithub size={17} />
+                  View Repository{" "}
+                  <ArrowUpRight size={15} className="text-[#5C704F]" />
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* SKILLS */}
+      <section
+        id="skills"
+        className="scroll-mt-24 px-5 py-14 sm:px-6 lg:py-20"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10">
+            <h2 className={sectionTitle}>Technical Skills</h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {skillCategories.map((group) => {
+              const CategoryIcon = group.icon;
+
+              return (
+                <div
+                  key={group.category}
+                  className={`${cardStyle} flex flex-col p-6`}
+                >
+                  <div className="mb-5 flex items-center gap-3.5 border-b border-[#A7B89A]/40 pb-4">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#A7B89A] text-[#1E251A]">
+                      <CategoryIcon size={22} />
+                    </div>
+
+                    <h3 className="text-base font-bold text-[#1E251A]">
+                      {group.category}
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {group.items.map((skill) => {
+                      const SkillIcon = skill.icon;
+
+                      return (
+                        <div
+                          key={skill.name}
+                          className="group/skill flex items-center gap-2.5 rounded-xl border border-[#A7B89A]/50 bg-[#F4F8E9] px-3 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#8FA281] hover:bg-[#A7B89A]/30"
+                        >
+                          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#242C1F] transition-transform duration-300 group-hover/skill:scale-110">
+                            <SkillIcon
+                              size={17}
+                              style={{ color: skill.color }}
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="truncate text-xs font-bold text-[#1E251A] sm:text-[13px]">
+                            {skill.name}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section
+        id="contact"
+        className="scroll-mt-24 px-5 py-14 sm:px-6 lg:py-20"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10">
+            <p className={sectionLabel}>GET IN TOUCH</p>
+
+            <h2 className={sectionTitle}>
+              Let&apos;s{" "}
+              <span className="underline decoration-[#A7B89A] decoration-4 underline-offset-4">
+                Connect
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
+            {/* CONTACT INFORMATION */}
+            <div className="flex flex-col justify-between rounded-2xl border border-[#8A9C7D]/60 bg-[#A7B89A] p-6 text-[#1E251A] shadow-[0_18px_45px_rgba(82,97,73,0.16)] sm:p-8">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {contactMethods.map((contact) => {
+                  const Icon = contact.icon;
+                  const isExternal = !["Email", "Phone"].includes(
+                    contact.name
+                  );
+
+                  return (
+                    <a
+                      key={contact.name}
+                      href={contact.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="group flex min-w-0 items-center gap-3 rounded-xl border border-[#F4F8E9]/60 bg-[#F4F8E9]/95 p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
+                    >
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#1E251A]/10 bg-white transition-transform duration-300 group-hover:scale-105">
+                        <Icon
+                          size={19}
+                          style={{ color: contact.color }}
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#526149]">
+                          {contact.name}
+                        </p>
+                        <p className="truncate text-sm font-semibold text-[#1E251A]">
+                          {contact.detail}
+                        </p>
+                      </div>
+
+                      <ArrowUpRight
+                        size={15}
+                        className="shrink-0 text-[#526149] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1E251A]"
+                      />
+                    </a>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border border-[#F4F8E9]/60 bg-[#F4F8E9]/95 px-4 py-3.5">
+                <div className="flex items-center gap-3">
+                  <div className="flex size-9 items-center justify-center rounded-lg border border-[#1E251A]/10 bg-white">
+                    <MapPin className="text-[#E11D48]" size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#526149]">
+                      Location
+                    </p>
+                    <p className="text-sm font-semibold text-[#1E251A]">
+                      Ethiopia
+                    </p>
+                  </div>
+                </div>
+
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#A7B89A] bg-[#A7B89A]/35 px-3 py-1 text-xs font-bold text-[#1E251A]">
+                  <span className="size-1.5 rounded-full bg-[#16A34A]" />
+                  Open to Remote
+                </span>
+              </div>
+            </div>
+
+            {/* CONTACT FORM */}
+            <div className={`${cardStyle} p-6 sm:p-8`}>
+              <h3 className="mb-2 text-xl font-bold text-[#1E251A]">
+                Send Me a Message
+              </h3>
+              <p className="mb-6 text-sm text-[#45523D]">
+                Fill out the form and I&apos;ll get back to you as soon as
+                possible.
+              </p>
+
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-[#8A9C7D]/50 bg-[#A7B89A] text-[#1E251A]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-7 sm:px-6 md:flex-row">
+          <a href="#home" className="text-lg font-bold text-[#1E251A]">
+            My <span className="text-[#F4F8E9]">Portfolio</span>
+          </a>
+
+          <p className="text-center text-xs font-medium text-[#2A3324] sm:text-sm">
+            © 2026 Sifen Beyan. All rights reserved.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#home"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#1E251A] transition hover:text-[#F4F8E9]"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            Back to top <ArrowUpRight size={16} />
           </a>
         </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }
