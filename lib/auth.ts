@@ -1,16 +1,17 @@
-
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
-const JWT_SECRET = process.env.JWT_SECRET;
-
-if (!JWT_SECRET) {
-  throw new Error("Please define JWT_SECRET in .env.local");
-}
-
-const secret = new TextEncoder().encode(JWT_SECRET);
-
 const COOKIE_NAME = "sifdev_admin_token";
+
+function getJwtSecret(): Uint8Array {
+  const jwtSecret = process.env.JWT_SECRET;
+
+  if (!jwtSecret) {
+    throw new Error("Please define JWT_SECRET in environment variables.");
+  }
+
+  return new TextEncoder().encode(jwtSecret);
+}
 
 export type AdminSession = {
   adminId: string;
@@ -30,7 +31,7 @@ export async function createAdminToken(
     .setSubject(admin.adminId)
     .setIssuedAt()
     .setExpirationTime("1d")
-    .sign(secret);
+    .sign(getJwtSecret());
 }
 
 // Verify a JWT token
@@ -38,7 +39,7 @@ export async function verifyAdminToken(
   token: string
 ): Promise<AdminSession | null> {
   try {
-    const { payload } = await jwtVerify(token, secret);
+    const { payload } = await jwtVerify(token, getJwtSecret());
 
     if (
       typeof payload.sub !== "string" ||
