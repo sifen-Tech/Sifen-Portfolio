@@ -5,16 +5,10 @@ import connectDB from "@/lib/mongodb";
 import { getAdminSession } from "@/lib/auth";
 import Admin from "@/models/Admin";
 
-async function getAuthenticatedAdmin() {
-  const session = await getAdminSession();
-
-  if (!session) {
-    return null;
-  }
-
+async function getAuthenticatedAdmin(adminId: string) {
   await connectDB();
 
-  const admin = await Admin.findById(session.adminId)
+  const admin = await Admin.findById(adminId)
     .select("_id name email role profileImage profileImagePublicId resumeUrl resumePublicId");
 
   if (!admin || admin.role !== "admin") {
@@ -26,8 +20,17 @@ async function getAuthenticatedAdmin() {
 
 // Get profile settings
 export async function GET() {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const admin = await getAuthenticatedAdmin();
+    const admin = await getAuthenticatedAdmin(session.adminId);
 
     if (!admin) {
       return NextResponse.json(
@@ -59,8 +62,17 @@ export async function GET() {
 
 // Update profile settings
 export async function PUT(request: NextRequest) {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const admin = await getAuthenticatedAdmin();
+    const admin = await getAuthenticatedAdmin(session.adminId);
 
     if (!admin) {
       return NextResponse.json(

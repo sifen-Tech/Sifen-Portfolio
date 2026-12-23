@@ -7,16 +7,16 @@ import Contact from "@/models/Contact";
 
 // GET: Retrieve messages that are not in the trash
 export async function GET() {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const session = await getAdminSession();
-
-    if (!session) {
-      return NextResponse.json(
-        { success: false, message: "Unauthorized." },
-        { status: 401 }
-      );
-    }
-
     await connectDB();
 
     const admin = await Admin.findById(session.adminId).select("_id role");

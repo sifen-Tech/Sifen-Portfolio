@@ -5,16 +5,16 @@ import connectDB from "@/lib/mongodb";
 import Admin from "@/models/Admin";
 
 export async function GET() {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const session = await getAdminSession();
-
-    if (!session) {
-      return NextResponse.json(
-        { success: false, message: "Unauthorized." },
-        { status: 401 }
-      );
-    }
-
     await connectDB();
 
     // Confirm that the administrator still exists in the database.

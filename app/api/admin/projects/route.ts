@@ -5,25 +5,28 @@ import { getAdminSession } from "@/lib/auth";
 import Admin from "@/models/Admin";
 import Project from "@/models/Project";
 
-// Verify administrator access
-async function authorizeAdmin() {
-  const session = await getAdminSession();
-
-  if (!session) {
-    return false;
-  }
-
+// Verify administrator access in database
+async function isAdminUser(adminId: string) {
   await connectDB();
 
-  const admin = await Admin.findById(session.adminId).select("_id role");
+  const admin = await Admin.findById(adminId).select("_id role");
 
   return Boolean(admin && admin.role === "admin");
 }
 
 // GET: Retrieve all projects
 export async function GET() {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const authorized = await authorizeAdmin();
+    const authorized = await isAdminUser(session.adminId);
 
     if (!authorized) {
       return NextResponse.json(
@@ -53,8 +56,17 @@ export async function GET() {
 
 // POST: Create a new project
 export async function POST(request: NextRequest) {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const authorized = await authorizeAdmin();
+    const authorized = await isAdminUser(session.adminId);
 
     if (!authorized) {
       return NextResponse.json(
@@ -200,8 +212,17 @@ export async function POST(request: NextRequest) {
 
 // PUT: Update an existing project
 export async function PUT(request: NextRequest) {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const authorized = await authorizeAdmin();
+    const authorized = await isAdminUser(session.adminId);
 
     if (!authorized) {
       return NextResponse.json(
@@ -389,8 +410,17 @@ export async function PUT(request: NextRequest) {
 
 // DELETE: Permanently delete a project
 export async function DELETE(request: NextRequest) {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const authorized = await authorizeAdmin();
+    const authorized = await isAdminUser(session.adminId);
 
     if (!authorized) {
       return NextResponse.json(

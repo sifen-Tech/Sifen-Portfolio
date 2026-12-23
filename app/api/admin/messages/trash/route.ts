@@ -6,25 +6,28 @@ import { getAdminSession } from "@/lib/auth";
 import Admin from "@/models/Admin";
 import Contact from "@/models/Contact";
 
-// Verify administrator access
-async function authorizeAdmin() {
-  const session = await getAdminSession();
-
-  if (!session) {
-    return false;
-  }
-
+// Verify administrator access in database
+async function isAdminUser(adminId: string) {
   await connectDB();
 
-  const admin = await Admin.findById(session.adminId).select("_id role");
+  const admin = await Admin.findById(adminId).select("_id role");
 
   return Boolean(admin && admin.role === "admin");
 }
 
 // GET: Retrieve messages in Trash
 export async function GET() {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const authorized = await authorizeAdmin();
+    const authorized = await isAdminUser(session.adminId);
 
     if (!authorized) {
       return NextResponse.json(
@@ -57,8 +60,17 @@ export async function GET() {
 
 // PATCH: Restore a message from Trash
 export async function PATCH(request: NextRequest) {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const authorized = await authorizeAdmin();
+    const authorized = await isAdminUser(session.adminId);
 
     if (!authorized) {
       return NextResponse.json(
@@ -113,8 +125,17 @@ export async function PATCH(request: NextRequest) {
 
 // DELETE: Permanently delete a message from Trash
 export async function DELETE(request: NextRequest) {
+  const session = await getAdminSession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
   try {
-    const authorized = await authorizeAdmin();
+    const authorized = await isAdminUser(session.adminId);
 
     if (!authorized) {
       return NextResponse.json(
