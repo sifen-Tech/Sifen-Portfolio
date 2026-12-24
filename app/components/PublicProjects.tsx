@@ -164,7 +164,7 @@ export default function PublicProjects() {
           return (
             <article
               key={project._id}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] shadow-[0_8px_24px_rgba(82,97,73,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#8FA281] hover:shadow-[0_18px_40px_rgba(82,97,73,0.16)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-[#A7B89A]/25 dark:bg-[#192117] dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] dark:hover:border-[#A7B89A]/70"
+              className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#A7B89A]/55 bg-[#FAFDF4] shadow-[0_8px_24px_rgba(82,97,73,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#8FA281] hover:shadow-[0_18px_40px_rgba(82,97,73,0.16)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-[#A7B89A]/25 dark:bg-[#192117] dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] dark:hover:border-[#A7B89A]/70"
             >
               {/* 1. 16:9 DEVICE-STYLE SCREENSHOT COMPOSITION */}
               <button
@@ -270,7 +270,7 @@ export default function PublicProjects() {
               </button>
 
               {/* CARD BODY */}
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
+              <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
                 {/* 2. UP TO 3 TECH TAGS + "+N more" */}
                 <div className="mb-3.5 flex flex-wrap items-center gap-1.5">
                   {visibleTechs.map((tech) => (
@@ -290,7 +290,7 @@ export default function PublicProjects() {
                 </div>
 
                 {/* 3. PROJECT TITLE */}
-                <h3 className="mb-2.5 line-clamp-2 text-lg font-bold leading-snug text-[#1E251A] transition-colors group-hover:text-[#45523D] motion-reduce:transition-none dark:text-[#EFF4EA] dark:group-hover:text-[#A7B89A]">
+                <h3 className="mb-2.5 line-clamp-2 break-words text-lg font-bold leading-snug text-[#1E251A] transition-colors group-hover:text-[#45523D] motion-reduce:transition-none dark:text-[#EFF4EA] dark:group-hover:text-[#A7B89A]">
                   {project.title}
                 </h3>
 

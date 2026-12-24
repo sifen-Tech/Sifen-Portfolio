@@ -79,7 +79,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="name"
             className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]"
@@ -99,7 +99,7 @@ export default function ContactForm() {
           />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="email"
             className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#45523D] dark:text-[#B9C6B1]"

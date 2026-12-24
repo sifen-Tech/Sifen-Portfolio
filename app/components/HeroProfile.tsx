@@ -58,17 +58,17 @@ export default function HeroProfile() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* LEFT SIDE: PHOTO CARD & NAME */}
-        <div className="animate-fade-up flex flex-col items-center text-center lg:col-span-5">
-          <div className="relative w-full max-w-sm rounded-3xl border border-[#8A9C7D]/60 bg-[#A7B89A] p-7 text-[#1E251A] shadow-[0_24px_60px_rgba(82,97,73,0.22)] dark:border-[#A7B89A]/25 dark:bg-[#1E261B] dark:text-[#EFF4EA] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-9">
+        <div className="animate-fade-up flex min-w-0 flex-col items-center text-center lg:col-span-5">
+          <div className="relative w-full max-w-sm rounded-3xl border border-[#8A9C7D]/60 bg-[#A7B89A] p-5 text-[#1E251A] shadow-[0_24px_60px_rgba(82,97,73,0.22)] dark:border-[#A7B89A]/25 dark:bg-[#1E261B] dark:text-[#EFF4EA] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)] min-[380px]:p-7 sm:p-9">
             {/* Subtle top accent line */}
             <div className="pointer-events-none absolute inset-x-10 top-0 h-0.5 rounded-full bg-gradient-to-r from-transparent via-[#F4F8E9]/80 to-transparent dark:via-[#A7B89A]/60" />
 
             {/* Circular profile image with glow frame */}
             <div className="relative mx-auto mb-6 flex items-center justify-center">
-              <div className="animate-soft-glow absolute size-[220px] rounded-full bg-[#F4F8E9]/45 blur-2xl dark:bg-[#A7B89A]/20 sm:size-[265px]" />
+              <div className="animate-soft-glow absolute size-[200px] rounded-full bg-[#F4F8E9]/45 blur-2xl dark:bg-[#A7B89A]/20 min-[380px]:size-[220px] sm:size-[265px]" />
 
               <div className="relative rounded-full bg-gradient-to-br from-[#F4F8E9] via-[#E5ECE0] to-[#7D9070] p-[3px] shadow-[0_12px_32px_rgba(30,37,26,0.18)] dark:from-[#A7B89A] dark:via-[#647858] dark:to-[#2C3727]">
-                <div className="relative size-[200px] overflow-hidden rounded-full border-4 border-[#F4F8E9] bg-[#F4F8E9] dark:border-[#11160F] dark:bg-[#11160F] sm:size-[245px] lg:size-[260px]">
+                <div className="relative size-[180px] overflow-hidden rounded-full border-4 border-[#F4F8E9] bg-[#F4F8E9] dark:border-[#11160F] dark:bg-[#11160F] min-[380px]:size-[200px] sm:size-[245px] lg:size-[260px]">
                   {!showFallbackIcon ? (
                     <img
                       ref={imgRef}
@@ -95,7 +95,7 @@ export default function HeroProfile() {
         </div>
 
         {/* RIGHT SIDE: ROLES, HEADLINE & ACTION BUTTONS */}
-        <div className="animate-fade-up-delay lg:col-span-7">
+        <div className="animate-fade-up-delay min-w-0 lg:col-span-7">
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#A7B89A] bg-[#A7B89A]/35 px-4 py-1.5 text-xs font-bold tracking-wide text-[#1E251A] dark:border-[#A7B89A]/35 dark:bg-[#A7B89A]/20 dark:text-[#EFF4EA] sm:text-sm">
               <Code2 size={15} className="text-[#45523D] dark:text-[#A7B89A]" />
@@ -108,7 +108,7 @@ export default function HeroProfile() {
             </span>
           </div>
 
-          <h2 className="mb-8 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#1E251A] dark:text-[#EFF4EA] sm:text-5xl lg:text-[3.25rem]">
+          <h2 className="mb-8 break-words text-[1.7rem] font-extrabold leading-[1.15] tracking-tight text-[#1E251A] dark:text-[#EFF4EA] min-[380px]:text-3xl sm:text-5xl lg:text-[3.25rem]">
             Building{" "}
             <span className="inline-block rounded-xl bg-[#A7B89A]/55 px-2.5 py-0.5 text-[#1E251A] dark:border dark:border-[#A7B89A]/35 dark:bg-[#A7B89A]/20 dark:text-[#DCE6D4]">
               Modern, Secure
