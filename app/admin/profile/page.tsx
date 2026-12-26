@@ -356,7 +356,11 @@ export default function AdminProfilePage() {
                   </p>
 
                   <a
-                    href={profile.resumeUrl}
+                    href={`/api/profile/resume${
+                      profile.resumePublicId
+                        ? `?v=${encodeURIComponent(profile.resumePublicId)}`
+                        : ""
+                    }`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg bg-[#A7B89A]/35 px-3.5 py-2 text-sm font-bold text-[#1E251A] transition hover:bg-[#A7B89A] dark:bg-[#A7B89A]/20 dark:text-[#EFF4EA] dark:hover:bg-[#A7B89A] dark:hover:text-[#11160F]"

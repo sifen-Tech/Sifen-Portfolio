@@ -9,15 +9,20 @@ export async function GET() {
     await connectDB();
 
     const admin = await Admin.findOne({ role: "admin" })
-      .select("profileImage resumeUrl")
+      .select("profileImage resumeUrl resumePublicId")
       .lean();
+
+    const hasResume = Boolean(admin?.resumeUrl || admin?.resumePublicId);
+    const resumeVersion = admin?.resumePublicId
+      ? `?v=${encodeURIComponent(admin.resumePublicId)}`
+      : "";
 
     return NextResponse.json(
       {
         success: true,
         profile: {
           profileImage: admin?.profileImage || "",
-          resumeUrl: admin?.resumeUrl || "",
+          resumeUrl: hasResume ? `/api/profile/resume${resumeVersion}` : "",
         },
       },
       {

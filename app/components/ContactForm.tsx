@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { CheckCircle2, AlertCircle, Loader2, Send } from "lucide-react";
+
+const EMAIL_PATTERN =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -9,6 +12,7 @@ export default function ContactForm() {
     email: "",
     subject: "",
     message: "",
+    website: "",
   });
 
   const [loading, setLoading] = useState(false);
@@ -28,8 +32,45 @@ export default function ContactForm() {
     }));
   }
 
+  function validateForm() {
+    const name = formData.name.trim();
+    const email = formData.email.trim().toLowerCase();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !subject || !message) {
+      return "Please fill in all required fields.";
+    }
+
+    if (email.includes("..") || !EMAIL_PATTERN.test(email)) {
+      return "Please enter a valid email address.";
+    }
+
+    if (
+      name.length > 100 ||
+      email.length > 254 ||
+      subject.length > 150 ||
+      message.length > 5000
+    ) {
+      return "One or more fields exceed the maximum allowed length.";
+    }
+
+    return null;
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    if (loading) return;
+
+    const validationError = validateForm();
+    if (validationError) {
+      setFeedback({
+        message: validationError,
+        success: false,
+      });
+      return;
+    }
 
     setLoading(true);
     setFeedback({ message: "", success: false });
@@ -40,17 +81,26 @@ export default function ContactForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+          website: formData.website,
+        }),
       });
 
-      const result = await response.json();
+      const result = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
 
-      if (!response.ok) {
-        throw new Error(result.message || "Failed to send message.");
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || "Failed to send message.");
       }
 
       setFeedback({
-        message: result.message,
+        message: result.message || "Your message was sent successfully!",
         success: true,
       });
 
@@ -59,6 +109,7 @@ export default function ContactForm() {
         email: "",
         subject: "",
         message: "",
+        website: "",
       });
     } catch (error) {
       setFeedback({
@@ -74,10 +125,23 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[#A7B89A]/60 bg-[#F4F8E9] px-4 py-3 text-sm text-[#1E251A] placeholder-[#67755E] outline-none transition-all focus:border-[#7B8E6E] focus:bg-[#FAFDF4] focus:ring-2 focus:ring-[#A7B89A]/45 dark:border-[#A7B89A]/30 dark:bg-[#11160F] dark:text-[#EFF4EA] dark:placeholder-[#7F8E76] dark:focus:border-[#A7B89A] dark:focus:bg-[#161D14] dark:focus:ring-[#A7B89A]/25";
+    "w-full rounded-xl border border-[#A7B89A]/60 bg-[#F4F8E9] px-4 py-3 text-sm text-[#1E251A] placeholder-[#67755E] outline-none transition-all hover:border-[#8FA281] focus:border-[#7B8E6E] focus:bg-[#FAFDF4] focus:ring-2 focus:ring-[#A7B89A]/45 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#A7B89A]/30 dark:bg-[#11160F] dark:text-[#EFF4EA] dark:placeholder-[#7F8E76] dark:hover:border-[#A7B89A]/50 dark:focus:border-[#A7B89A] dark:focus:bg-[#161D14] dark:focus:ring-[#A7B89A]/25";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formData.website}
+          onChange={handleChange}
+        />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="min-w-0">
           <label
@@ -92,6 +156,7 @@ export default function ContactForm() {
             type="text"
             required
             maxLength={100}
+            disabled={loading}
             value={formData.name}
             onChange={handleChange}
             placeholder="Sifen Beyan"
@@ -112,6 +177,7 @@ export default function ContactForm() {
             type="email"
             required
             maxLength={254}
+            disabled={loading}
             value={formData.email}
             onChange={handleChange}
             placeholder="you@example.com"
@@ -133,6 +199,7 @@ export default function ContactForm() {
           type="text"
           required
           maxLength={150}
+          disabled={loading}
           value={formData.subject}
           onChange={handleChange}
           placeholder="Project inquiry, collaboration, or opportunity"
@@ -153,6 +220,7 @@ export default function ContactForm() {
           required
           maxLength={5000}
           rows={5}
+          disabled={loading}
           value={formData.message}
           onChange={handleChange}
           placeholder="Tell me about your project or idea..."
@@ -171,9 +239,15 @@ export default function ContactForm() {
           }`}
         >
           {feedback.success ? (
-            <CheckCircle2 size={17} className="shrink-0 text-[#1E251A] dark:text-[#A7B89A]" />
+            <CheckCircle2
+              size={17}
+              className="shrink-0 text-[#1E251A] dark:text-[#A7B89A]"
+            />
           ) : (
-            <AlertCircle size={17} className="shrink-0 text-red-700 dark:text-red-400" />
+            <AlertCircle
+              size={17}
+              className="shrink-0 text-red-700 dark:text-red-400"
+            />
           )}
           <span>{feedback.message}</span>
         </div>
@@ -182,10 +256,19 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#A7B89A] px-6 py-3.5 text-sm font-bold text-[#1E251A] shadow-[0_10px_24px_rgba(82,97,73,0.16)] transition-all hover:-translate-y-0.5 hover:bg-[#93A685] disabled:cursor-not-allowed disabled:opacity-50 dark:text-[#11160F] dark:hover:bg-[#B8C7AC]"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#A7B89A] px-6 py-3.5 text-sm font-bold text-[#1E251A] shadow-[0_10px_24px_rgba(82,97,73,0.16)] transition-all hover:-translate-y-0.5 hover:bg-[#93A685] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B8E6E] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 dark:text-[#11160F] dark:hover:bg-[#B8C7AC] dark:focus-visible:ring-[#A7B89A]"
       >
-        {loading ? "Sending..." : "Send Message"}
-        {!loading && <Send size={17} />}
+        {loading ? (
+          <>
+            <Loader2 size={17} className="animate-spin" />
+            Sending...
+          </>
+        ) : (
+          <>
+            Send Message
+            <Send size={17} />
+          </>
+        )}
       </button>
     </form>
   );

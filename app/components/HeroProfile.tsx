@@ -24,7 +24,7 @@ export default function HeroProfile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await fetch("/api/profile");
+        const response = await fetch("/api/profile", { cache: "no-store" });
         if (!response.ok) return;
 
         const data = await response.json();

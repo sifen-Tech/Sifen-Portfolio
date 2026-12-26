@@ -351,14 +351,17 @@ export default function Home() {
         className="scroll-mt-24 px-5 py-14 sm:px-6 lg:py-20"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10">
-
+          <div className="mb-12 text-center">
             <h2 className={sectionTitle}>
-              MY{" "}
-              <span className="underline decoration-[#A7B89A] decoration-4 underline-offset-4">
-                PROJECTS
+              Featured{" "}
+              <span className="text-[#5C704F] dark:text-[#A7B89A]">
+                Projects
               </span>
             </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#45523D] dark:text-[#B9C6B1] sm:text-base">
+              Click any project to explore detailed breakdowns, technologies, and
+              live demos.
+            </p>
           </div>
 
           <PublicProjects />
@@ -439,47 +442,48 @@ export default function Home() {
         id="skills"
         className="scroll-mt-24 px-5 py-14 sm:px-6 lg:py-20"
       >
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10">
-            <h2 className={sectionTitle}>Technical Skills</h2>
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12 text-center">
+            <h2 className={sectionTitle}>
+              Technical{" "}
+              <span className="text-[#5C704F] dark:text-[#A7B89A]">
+                Skills
+              </span>
+            </h2>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="space-y-12 sm:space-y-14">
             {skillCategories.map((group) => {
               const CategoryIcon = group.icon;
 
               return (
-                <div
-                  key={group.category}
-                  className={`${cardStyle} flex min-w-0 flex-col p-5 sm:p-6`}
-                >
-                  <div className="mb-5 flex items-center gap-3.5 border-b border-[#A7B89A]/40 pb-4 dark:border-[#A7B89A]/20">
-                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#A7B89A] text-[#1E251A] dark:text-[#11160F]">
-                      <CategoryIcon size={22} />
-                    </div>
-
-                    <h3 className="min-w-0 text-base font-bold text-[#1E251A] dark:text-[#EFF4EA]">
+                <div key={group.category}>
+                  <div className="mb-6 flex items-center justify-center gap-2.5">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#A7B89A]/35 text-[#1E251A] dark:bg-[#A7B89A]/15 dark:text-[#A7B89A]">
+                      <CategoryIcon size={17} aria-hidden="true" />
+                    </span>
+                    <h3 className="text-center text-lg font-bold tracking-tight text-[#45523D] dark:text-[#A7B89A] sm:text-xl">
                       {group.category}
                     </h3>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
+                  <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
                     {group.items.map((skill) => {
                       const SkillIcon = skill.icon;
 
                       return (
                         <div
                           key={skill.name}
-                          className="group/skill flex items-center gap-2.5 rounded-xl border border-[#A7B89A]/50 bg-[#F4F8E9] px-3 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#8FA281] hover:bg-[#A7B89A]/30 dark:border-[#A7B89A]/25 dark:bg-[#11160F] dark:hover:border-[#A7B89A]/60 dark:hover:bg-[#222B1E]"
+                          className={`${cardStyle} group/skill flex w-[calc(50%-0.5rem)] min-w-0 flex-col items-center justify-center px-4 py-6 text-center sm:w-[calc(33.333%-0.84rem)] sm:px-5 sm:py-7 lg:w-[calc(25%-0.94rem)]`}
                         >
-                          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#242C1F] transition-transform duration-300 group-hover/skill:scale-110">
+                          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[#242C1F] shadow-[0_6px_16px_rgba(30,37,26,0.16)] transition-transform duration-300 group-hover/skill:scale-110 dark:border dark:border-[#A7B89A]/20 dark:bg-[#11160F] dark:shadow-[0_6px_16px_rgba(0,0,0,0.45)] sm:size-16">
                             <SkillIcon
-                              size={17}
+                              className="size-7 sm:size-8"
                               style={{ color: skill.color }}
                               aria-hidden="true"
                             />
                           </span>
-                          <span className="truncate text-xs font-bold text-[#1E251A] dark:text-[#EFF4EA] sm:text-[13px]">
+                          <span className="mt-4 w-full truncate text-sm font-bold text-[#1E251A] dark:text-[#EFF4EA] sm:text-[15px]">
                             {skill.name}
                           </span>
                         </div>
